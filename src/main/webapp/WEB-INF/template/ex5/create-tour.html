@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/main-layout}">
+<body>
+<main layout:fragment="content">
+    <form th:action="@{/tours/create}" th:object="${tourDto}" method="post">
+        <div>
+            <label th:for="tourCode">Mã Tour:</label>
+            <input type="text" id="tourCode" th:field="*{tourCode}" />
+            <p th:if="${#fields.hasErrors('tourCode')}" th:errors="*{tourCode}" style="color: red;"></p>
+        </div>
+
+        <div>
+            <label th:for="startDate">Ngày khởi hành:</label>
+            <input type="date" id="startDate" th:field="*{startDate}" />
+            <p th:if="${#fields.hasErrors('startDate')}" th:errors="*{startDate}" style="color: red;"></p>
+        </div>
+
+        <div>
+            <label th:for="adultPrice">Giá người lớn:</label>
+            <input type="number" id="adultPrice" th:field="*{adultPrice}" />
+            <p th:if="${#fields.hasErrors('adultPrice')}" th:errors="*{adultPrice}" style="color: red;"></p>
+        </div>
+
+        <div th:if="${#fields.hasGlobalErrors()}">
+            <p th:each="err : ${#fields.globalErrors()}" th:text="${err}" style="color: red;"></p>
+        </div>
+
+        <button type="submit">Tạo mới</button>
+    </form>
+</main>
+</body>
+</html>
